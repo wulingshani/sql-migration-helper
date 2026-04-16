@@ -1,0 +1,156 @@
+{
+  "name": "sql-migration-helper",
+  "displayName": "SQL Migration Helper",
+  "description": "右键快速创建带时间戳的 SQL 迁移文件，支持 5 种数据库方言模板",
+  "version": "0.2.0",
+  "publisher": "wulingshan",
+  "author": "wulingshan",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wulingshani/sql-migration-helper"
+  },
+  "bugs": {
+    "url": "https://github.com/wulingshani/sql-migration-helper/issues"
+  },
+  "homepage": "https://github.com/wulingshani/sql-migration-helper#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Snippets"
+  ],
+  "keywords": [
+    "migration",
+    "sql",
+    "database",
+    "flyway",
+    "liquibase",
+    "timestamp",
+    "schema",
+    "ddl",
+    "dml",
+    "alter-table",
+    "create-table",
+    "typeorm",
+    "midway",
+    "mysql",
+    "postgresql",
+    "mariadb",
+    "sqlite",
+    "迁移",
+    "数据库",
+    "建表"
+  ],
+  "main": "./out/extension.js",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      { "command": "sqlMigration.new.mysql.createTable", "title": "建表 (CREATE TABLE)", "category": "Migration (MySQL)" },
+      { "command": "sqlMigration.new.mysql.addColumn", "title": "加字段 (ADD COLUMN)", "category": "Migration (MySQL)" },
+      { "command": "sqlMigration.new.mysql.modifyColumn", "title": "改字段 (MODIFY COLUMN)", "category": "Migration (MySQL)" },
+      { "command": "sqlMigration.new.mysql.addIndex", "title": "加索引 (CREATE INDEX)", "category": "Migration (MySQL)" },
+      { "command": "sqlMigration.new.mysql.insert", "title": "插数据 (INSERT)", "category": "Migration (MySQL)" },
+
+      { "command": "sqlMigration.new.postgres.createTable", "title": "建表 (CREATE TABLE)", "category": "Migration (PostgreSQL)" },
+      { "command": "sqlMigration.new.postgres.addColumn", "title": "加字段 (ADD COLUMN)", "category": "Migration (PostgreSQL)" },
+      { "command": "sqlMigration.new.postgres.modifyColumn", "title": "改字段 (ALTER COLUMN)", "category": "Migration (PostgreSQL)" },
+      { "command": "sqlMigration.new.postgres.addIndex", "title": "加索引 (CREATE INDEX)", "category": "Migration (PostgreSQL)" },
+      { "command": "sqlMigration.new.postgres.insert", "title": "插数据 (INSERT)", "category": "Migration (PostgreSQL)" },
+
+      { "command": "sqlMigration.new.sqlite.createTable", "title": "建表 (CREATE TABLE)", "category": "Migration (SQLite)" },
+      { "command": "sqlMigration.new.sqlite.addColumn", "title": "加字段 (ADD COLUMN)", "category": "Migration (SQLite)" },
+      { "command": "sqlMigration.new.sqlite.modifyColumn", "title": "改字段 (重建表)", "category": "Migration (SQLite)" },
+      { "command": "sqlMigration.new.sqlite.addIndex", "title": "加索引 (CREATE INDEX)", "category": "Migration (SQLite)" },
+      { "command": "sqlMigration.new.sqlite.insert", "title": "插数据 (INSERT OR IGNORE)", "category": "Migration (SQLite)" },
+
+      { "command": "sqlMigration.new.mssql.createTable", "title": "建表 (CREATE TABLE)", "category": "Migration (SQL Server)" },
+      { "command": "sqlMigration.new.mssql.addColumn", "title": "加字段 (ADD)", "category": "Migration (SQL Server)" },
+      { "command": "sqlMigration.new.mssql.modifyColumn", "title": "改字段 (ALTER COLUMN)", "category": "Migration (SQL Server)" },
+      { "command": "sqlMigration.new.mssql.addIndex", "title": "加索引 (CREATE INDEX)", "category": "Migration (SQL Server)" },
+      { "command": "sqlMigration.new.mssql.insert", "title": "插数据 (IF NOT EXISTS)", "category": "Migration (SQL Server)" },
+
+      { "command": "sqlMigration.new.oracle.createTable", "title": "建表 (CREATE TABLE)", "category": "Migration (Oracle)" },
+      { "command": "sqlMigration.new.oracle.addColumn", "title": "加字段 (PL/SQL)", "category": "Migration (Oracle)" },
+      { "command": "sqlMigration.new.oracle.modifyColumn", "title": "改字段 (MODIFY)", "category": "Migration (Oracle)" },
+      { "command": "sqlMigration.new.oracle.addIndex", "title": "加索引 (PL/SQL)", "category": "Migration (Oracle)" },
+      { "command": "sqlMigration.new.oracle.insert", "title": "插数据 (MERGE)", "category": "Migration (Oracle)" },
+
+      { "command": "sqlMigration.new.blank", "title": "自定义 (空白)", "category": "Migration" }
+    ],
+    "submenus": [
+      { "id": "sqlMigration.root", "label": "新建 Migration (SQL)" },
+      { "id": "sqlMigration.mysql", "label": "MySQL / MariaDB" },
+      { "id": "sqlMigration.postgres", "label": "PostgreSQL" },
+      { "id": "sqlMigration.sqlite", "label": "SQLite" },
+      { "id": "sqlMigration.mssql", "label": "SQL Server" },
+      { "id": "sqlMigration.oracle", "label": "Oracle" }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "submenu": "sqlMigration.root",
+          "when": "explorerResourceIsFolder",
+          "group": "2_workspace@1"
+        }
+      ],
+      "sqlMigration.root": [
+        { "submenu": "sqlMigration.mysql", "group": "1_dialect@1" },
+        { "submenu": "sqlMigration.postgres", "group": "1_dialect@2" },
+        { "submenu": "sqlMigration.sqlite", "group": "1_dialect@3" },
+        { "submenu": "sqlMigration.mssql", "group": "1_dialect@4" },
+        { "submenu": "sqlMigration.oracle", "group": "1_dialect@5" },
+        { "command": "sqlMigration.new.blank", "group": "9_custom@1" }
+      ],
+      "sqlMigration.mysql": [
+        { "command": "sqlMigration.new.mysql.createTable", "group": "1_schema@1" },
+        { "command": "sqlMigration.new.mysql.addColumn", "group": "1_schema@2" },
+        { "command": "sqlMigration.new.mysql.modifyColumn", "group": "1_schema@3" },
+        { "command": "sqlMigration.new.mysql.addIndex", "group": "1_schema@4" },
+        { "command": "sqlMigration.new.mysql.insert", "group": "2_data@1" }
+      ],
+      "sqlMigration.postgres": [
+        { "command": "sqlMigration.new.postgres.createTable", "group": "1_schema@1" },
+        { "command": "sqlMigration.new.postgres.addColumn", "group": "1_schema@2" },
+        { "command": "sqlMigration.new.postgres.modifyColumn", "group": "1_schema@3" },
+        { "command": "sqlMigration.new.postgres.addIndex", "group": "1_schema@4" },
+        { "command": "sqlMigration.new.postgres.insert", "group": "2_data@1" }
+      ],
+      "sqlMigration.sqlite": [
+        { "command": "sqlMigration.new.sqlite.createTable", "group": "1_schema@1" },
+        { "command": "sqlMigration.new.sqlite.addColumn", "group": "1_schema@2" },
+        { "command": "sqlMigration.new.sqlite.modifyColumn", "group": "1_schema@3" },
+        { "command": "sqlMigration.new.sqlite.addIndex", "group": "1_schema@4" },
+        { "command": "sqlMigration.new.sqlite.insert", "group": "2_data@1" }
+      ],
+      "sqlMigration.mssql": [
+        { "command": "sqlMigration.new.mssql.createTable", "group": "1_schema@1" },
+        { "command": "sqlMigration.new.mssql.addColumn", "group": "1_schema@2" },
+        { "command": "sqlMigration.new.mssql.modifyColumn", "group": "1_schema@3" },
+        { "command": "sqlMigration.new.mssql.addIndex", "group": "1_schema@4" },
+        { "command": "sqlMigration.new.mssql.insert", "group": "2_data@1" }
+      ],
+      "sqlMigration.oracle": [
+        { "command": "sqlMigration.new.oracle.createTable", "group": "1_schema@1" },
+        { "command": "sqlMigration.new.oracle.addColumn", "group": "1_schema@2" },
+        { "command": "sqlMigration.new.oracle.modifyColumn", "group": "1_schema@3" },
+        { "command": "sqlMigration.new.oracle.addIndex", "group": "1_schema@4" },
+        { "command": "sqlMigration.new.oracle.insert", "group": "2_data@1" }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.130",
+    "@types/vscode": "^1.75.0",
+    "@vscode/vsce": "^2.24.0",
+    "typescript": "^5.3.0"
+  }
+}
